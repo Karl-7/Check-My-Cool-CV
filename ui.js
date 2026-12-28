@@ -60,7 +60,7 @@ async function route(){
 addEventListener('hashchange',route);addEventListener('popstate',route);
 $('#enter').onclick=e=>{e.preventDefault();try{history.pushState(null,'','#3d')}catch{}route()};
 $('#back').onclick=()=>{try{history.pushState(null,'',location.pathname+location.search)}catch{}route()};
-{const shown=['Winner of','OCR for','Egyptian','BeMyChef'];
+{const shown=['Winner of','OCR for','Egyptian','BeMyChef','DPU-Net'];
  $('#rest').innerHTML=SECTIONS.projects.items.filter(e=>!shown.some(x=>e.t.startsWith(x))).map(e=>{const d=document.createElement('div');d.innerHTML=e.h;const b=d.querySelector('.big div');let g='';if(b){g=b.querySelector('b').textContent;b.querySelector('b').remove();g=`<b><strong>${g} ${b.textContent}</strong></b>`}
   return `<div class="r"><div><h3>${e.t}</h3><p>${d.querySelector('p').innerHTML}</p><div class="l">${[...d.querySelectorAll('a')].map(a=>{a.removeAttribute('class');return a.outerHTML}).join('')}</div></div><div class="s">${g}${e.m}</div></div>`}).join('');
  $('#all').onclick=()=>{const r=$('#rest'),o=r.hidden;r.hidden=!o;$('#all').setAttribute('aria-expanded',o);$('#all').textContent=o?'Show fewer projects':'See all 10 projects'}}
