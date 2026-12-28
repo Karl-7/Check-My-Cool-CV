@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Karl Jingkun Hou</title>
+<meta name="claude:search" content="Portfolio of Karl Jingkun Hou, an AI/ML engineer in Stockholm. A clear homepage with selected work, experience, education, skills and CV, plus an interactive 3D version with a figure in a dark coat in front of a black hole, turning a small orrery whose four rings carry the sections.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ground:#0c0a06;--deep:#060503;--panel:#1c160f;--line:#3f3425;--violet:#c88c3e;--green:#fcc782;--ink:#f8f5f0;--soft:#b9b1a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 Saira,"Segoe UI",sans-serif}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#rain,#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#rain{z-index:0;opacity:0;transition:opacity .9s}#rain.on{opacity:.4;transition-duration:.25s}
+#gl{z-index:2;touch-action:none;cursor:grab}#gl.hit{cursor:pointer}
+.name{position:fixed;z-index:3;left:4vw;top:22px;pointer-events:none}
+.name h1{font-size:clamp(34px,4.2vw,60px);line-height:1;font-stretch:85%;font-weight:700;letter-spacing:-.01em}
+.name p{margin-top:8px;font-size:18px;line-height:1.4;color:var(--soft)}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:var(--panel);font-weight:600;text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.act:hover{background:#32281c}
+.act.go{background:var(--green);color:#100d08}.act.go:hover{background:#e8ded0}
+#layers{position:fixed;inset:0;z-index:4;pointer-events:none;transition:opacity .25s}
+.open #layers{opacity:0;visibility:hidden}
+@media (max-width:760px) and (max-aspect-ratio:5/4),(max-aspect-ratio:9/10){
+ .name{left:16px;top:12px}.name h1{font-size:27px}.name p{font-size:14px;margin-top:3px}
+}
+
+#rain{display:none!important}
+.three::before{content:"";position:fixed;z-index:3;left:0;right:0;top:0;height:min(150px,15vh);background:linear-gradient(#060503e6 35%,#06050380 68%,#06050300);pointer-events:none;transition:opacity .9s}.three.intro::before{opacity:0}
+/* four sections, each the front of a slowly turning block */
+#layers{--w:clamp(300px,29vw,430px);--h:150px;--x:0}
+.q{position:absolute;width:var(--w);pointer-events:none}.q button{pointer-events:auto;display:block;text-align:left;width:100%}
+.q:nth-child(odd){left:4vw}.q:nth-child(even){right:4vw}.q:nth-child(-n+2){top:25vh}.q:nth-child(n+3){top:62vh}
+.q .qt{min-height:44px;width:auto;font-size:18px;font-weight:500}.qt{color:#b6ada2;transition:color .18s}.qt:hover,.q.on .qt{color:#fff}
+/* words beside an object; the object itself is drawn in the scene, at the place of .pl */
+.q{--d:112px}.cube{touch-action:none;-webkit-user-select:none;user-select:none;height:var(--h);position:relative}
+.pl{position:absolute;top:-22px;right:8px;width:var(--d);height:var(--d);border-radius:50%}.q:nth-child(even) .pl{right:auto;left:8px}
+.st{display:block;position:absolute;inset:0 calc(var(--d) + 40px) 0 0}.q:nth-child(even) .st{inset:0 0 0 calc(var(--d) + 44px)}.q:nth-child(even) .qt{margin-left:calc(var(--d) + 44px)}
+.q::before{content:"";position:absolute;inset:-34px -46px -30px;background:radial-gradient(closest-side,#050302d9 35%,#05030299 62%,#05030200);pointer-events:none}
+.q:nth-child(odd)::before{right:calc(var(--d) + 4px)}.q:nth-child(even)::before{left:calc(var(--d) + 14px)}
+.q>*{position:relative}.f{position:absolute;inset:0;will-change:transform,opacity}
+.tx{display:block}.tx b,.tx u{display:block;text-decoration:none}.tx i{display:none}.tx b{font-size:27px;line-height:1.1;font-weight:650;font-stretch:90%;color:#fff6e8}.tx u{font-size:17px;line-height:1.42;margin-top:8px;text-wrap:pretty;color:#d3c3b0}
+.cube:hover .tx b{color:#ffcf8a}
+@media (max-width:760px) and (max-aspect-ratio:5/4),(max-aspect-ratio:9/10){
+ #layers{--w:calc(50vw - 24px);--h:clamp(112px,17.4vh,158px);--t:28px;--b:14px}.q{--d:clamp(44px,13.4vw,58px)}
+ .q:nth-child(odd){left:14px}.q:nth-child(even){right:14px}.q:nth-child(-n+2){top:auto;bottom:calc(var(--b) + var(--h) + var(--t) + 16px)}.q:nth-child(n+3){top:auto;bottom:var(--b)}
+ .q::before{display:none}.pl,.q:nth-child(even) .pl{top:calc(5px - var(--t))}.pl{right:0}.q:nth-child(even) .pl{left:0}
+ .q .qt{min-height:var(--t);font-size:clamp(12.5px,3.5vw,14px);line-height:1.2;white-space:nowrap}.q:nth-child(even) .qt{margin-left:clamp(50px,15.6vw,66px)}.st,.q:nth-child(even) .st{inset:0}
+ .tx b{font-size:clamp(15px,4.3vw,18px);line-height:1.12;min-height:2.24em;padding-right:calc(var(--d) + 8px)}.q:nth-child(even) .tx b{padding:0 0 0 clamp(50px,15.6vw,66px)}.tx u{font-size:clamp(14px,3.8vw,16px);line-height:1.38;margin-top:6px}
+}
+@media (max-width:760px) and (max-height:720px){#layers{--h:clamp(100px,17vh,118px);--t:24px;--b:8px}.tx u{font-size:13.5px;line-height:1.3;margin-top:3px}}
+#card{border:1px solid #eecda133;border-top-color:#f8f4ef80;box-shadow:0 0 90px #db8a2133;padding:0;margin:auto;width:min(560px,calc(100vw - 24px));max-width:none;max-height:min(720px,calc(100% - 24px));background:#19140d;color:var(--ink);overflow:hidden}
+#card[open]{display:flex;flex-direction:column;transform-origin:50% 50%}#card::backdrop{background:#060503a6;animation:bd .4s}@keyframes bd{from{opacity:0}}
+@keyframes pop{from{transform:perspective(1100px) rotateY(-70deg) scale(.7);opacity:0}}@keyframes tl{from{transform:perspective(1100px) rotateY(60deg);opacity:0}}@keyframes tr{from{transform:perspective(1100px) rotateY(-60deg);opacity:0}}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 0 20px;color:var(--soft);flex:none}.ch button{width:44px;height:44px;position:relative}.ch button::before,.ch button::after{content:"";position:absolute;left:11px;right:11px;top:21px;height:2px;background:var(--ink);transform:rotate(45deg)}.ch button::after{transform:rotate(-45deg)}
+#cb{overflow-y:auto;overscroll-behavior:contain;padding:0 20px 20px;flex:1}#cb.l{animation:tl .4s cubic-bezier(.2,.8,.2,1)}#cb.r{animation:tr .4s cubic-bezier(.2,.8,.2,1)}#cb h2{font-size:28px;line-height:1.15;font-weight:700;font-stretch:88%;color:#f0b95c}#cb>p{color:var(--soft);margin:4px 0 14px}#cb .in{padding:0}
+.cf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:4px 20px;flex:none}.cf button{min-height:48px;font-weight:600;padding:0 4px}.cf button:hover{color:var(--green)}.cf span{color:var(--soft)}
+@media(max-height:560px){.name p{display:none}}
+.name{transition:opacity .25s}.open .name{opacity:0;}
+</style>
+<style>
+:where(.three){transition:background-color .9s}:where(.three) :where(.name,#layers,#back){transition:opacity .7s}
+body.three{transition:background 1.2s}body.three.intro{background:#000;transition:none}html:has(body.intro.three){background:#000}.name,#layers,#back,#wires,#rain{transition:opacity .9s}.intro :is(.name,#layers,#back,#wires,#rain){opacity:0!important;pointer-events:none}
+#wires{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .25s}#wires path{fill:none;stroke:#e0a455;stroke-width:1;opacity:.4}#wires path+path{stroke:#f3ede5;stroke-width:2.5;stroke-linecap:round;opacity:0}.open #wires,body:not(.three) #wires{opacity:0;visibility:hidden}
+.in .pic{display:block;width:100%;height:auto;margin-top:14px}
+#home{background:#130f0b;min-height:100%;font-size:18px;line-height:1.55}
+body:not(.three) :is(#rain,#gl,.name,#layers,#panel,#back){display:none!important}.three #home{display:none}
+html:has(body:not(.three)),body:not(.three){overflow:auto;height:auto;background:#130f0b}
+#home a,#home .t{text-decoration-line:underline;text-underline-offset:5px;text-decoration-color:#a17d4d;text-decoration-thickness:1px}#home a:hover,#home .t:hover{color:var(--green)}
+#home strong{color:#f0b95c;font-weight:600}#home .t{min-height:44px;font-weight:500;text-align:left}
+#home .db canvas{width:340px;height:250px;display:block;margin:0 auto 4px}#home #rest{border-top:1px solid #292219}#home .ph{display:flex;gap:16px;margin-top:14px}#home .ph figure{margin:0;flex:0 1 400px}#home .ph img{display:block;width:100%;height:auto}#home .ph figcaption{font-size:15px;color:var(--soft);margin-top:6px;line-height:1.4}#home .ph.g figure{flex-basis:220px}#home .l{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px;font-weight:500}#home .l a{min-height:44px;display:inline-flex;align-items:center}
+#back{position:fixed;z-index:4;right:20px;top:14px;min-height:44px;padding:0 4px;font-weight:500;text-decoration:underline;text-decoration-color:#a17d4d;text-underline-offset:5px;text-decoration-thickness:1px}#back:hover{color:var(--green)}
+#home .sk{display:grid;grid-template-columns:250px 1fr;gap:4px 56px;padding:14px 0}#home .sk+.sk{border-top:1px solid #292219}#home .sk h3{margin:0;font-size:18px;font-weight:600;line-height:1.55}#home .sk p{margin:0;color:var(--soft)}
+#home .w{max-width:1160px;margin:0 auto;padding:0 40px}
+#home .hero{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center;padding-top:64px;padding-bottom:60px}
+#home h1{font-size:76px;line-height:1;font-weight:700;font-stretch:85%;letter-spacing:-.01em}
+#home .lead{font-size:25px;line-height:1.42;margin-top:22px;max-width:29em;text-wrap:pretty}
+#home .links{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:32px}#home .links a{min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+#home .links .cv{background:var(--green);color:#130f09;text-decoration:none;font-weight:600;padding:0 24px;min-height:48px}#home .links .cv:hover{background:#e4dacc}
+#home .db{text-align:center;text-decoration:none;display:block;font-weight:500}#home .db img{width:250px;display:block;margin:0 auto 12px;}#home .db span{text-decoration:underline;text-decoration-color:#a17d4d;text-underline-offset:5px;text-decoration-thickness:1px}
+#home section{border-top:1px solid var(--line);padding:44px 0 48px}
+#home h2{font-size:32px;line-height:1.15;font-weight:700;font-stretch:85%;margin-bottom:14px}
+#home .r{display:grid;grid-template-columns:1fr 250px;gap:6px 56px;padding:20px 0;align-items:start}#home .r+.r{border-top:1px solid #292219}
+#home .r h3{font-size:21px;line-height:1.3;font-weight:600}#home .r p{color:var(--soft);max-width:38em;margin-top:4px;text-wrap:pretty}#home .r .s{color:var(--soft);font-size:16px;line-height:1.5}#home .r .s b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+#home .two{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}#home .two .r{grid-template-columns:1fr}#home .two .r.lg{grid-template-columns:52px 1fr;gap:0 18px}.lo{display:block;width:52px;height:52px;object-fit:contain;flex:none}.lo[src$=svg]{padding:4px}.lo[src$='ieee.svg']{padding:0}
+#home .more{display:inline-flex;min-height:44px;align-items:center;margin-top:10px;font-weight:500}
+@media(max-width:760px){#home{font-size:17px}#home .w{padding:0 20px}#home .hero{grid-template-columns:1fr 122px;gap:0 14px;padding-top:34px;padding-bottom:34px;align-items:center}
+#home h1{font-size:50px;grid-area:1/1}#home .hero>div{display:contents}#home .db{grid-area:1/2;font-size:15px}#home .db img{width:118px;margin-bottom:8px}#home .lead{font-size:20px;grid-column:1/-1;margin-top:24px}#home .links{grid-column:1/-1;margin-top:22px;gap:6px 24px}#home .links .cv{flex:1 0 100%;justify-content:center}
+#home section{padding:32px 0}#home h2{font-size:29px;margin-bottom:6px}#home .r{grid-template-columns:1fr;padding:18px 0}#home .two{grid-template-columns:1fr;gap:28px}#home .r h3{font-size:20px}}
+
+#home .links .cv{text-decoration:none}#home .links .cv:hover{color:#130f09}
+@media(max-width:760px){#home .ph:not(.g){flex-direction:column;gap:14px}#home .ph:not(.g) figure{flex:none}#home .db canvas{width:150px;height:118px}#home .hero{grid-template-columns:1fr 146px}#home .sk{grid-template-columns:1fr}#home .r .s{margin-top:4px}}
+</style>
+<main id="home"><div class="w"><header class="hero"><div><h1>Karl Jingkun Hou</h1>
+<p class="lead">AI/ML engineer in Stockholm. I build <strong>multimodal</strong> and <strong>agentic AI</strong> systems, and the <strong>evaluations</strong> that show whether they work.</p>
+<div class="links"><button class="cv" data-cv>Open CV</button><a href="mailto:KarlJingkun@outlook.com">Email</a><a href="https://github.com/Karl-7" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jingkun-hou-5250b5291" target="_blank" rel="noopener">LinkedIn</a></div><div class="at"><span>Worked and studied at</span><img src="logo-kth.webp" width="48" height="48" alt="KTH"><img src="logo-eurecom.webp" width="48" height="48" alt="EURECOM"><img src="logo-riksarkivet.webp" width="48" height="48" alt="Riksarkivet"><img src="logo-ericsson.svg" width="48" height="48" alt="Ericsson"><img src="logo-extrata.webp" width="48" height="48" alt="Extrata"><img src="logo-ustb.webp" width="48" height="48" alt="University of Science and Technology Beijing"><img src="logo-dmu.webp" width="48" height="48" alt="De Montfort University"></div></div>
+<a class="db" href="#3d" id="enter"><canvas id="mini" aria-hidden="true"></canvas><span>Enter 3D version</span></a></header>
+<section><h2>Selected work</h2><div class="r"><div><div class="hh"><img class="lo" src="logo-together.svg" width="52" height="52" alt="TOGETHER Science"><h3><strong>Winner</strong> of Norrsken Fixathon 2026</h3></div><p>TOGETHER Science lets schools with little or no laboratory equipment run <strong>chemistry and physics experiments</strong>, simulated on <strong>Atech</strong>&rsquo;s modular hardware at a fraction of the cost. Our team of three built it in <strong>24 hours</strong> for the <strong>Physical AI</strong> challenge, and is now in talks about pilots in Africa, the Middle East and Asia.</p><div class="l"><a href="https://together-science-seven.vercel.app/" target="_blank" rel="noopener">Open TOGETHER Science</a><a href="https://lnkd.in/p/dS265nTS" target="_blank" rel="noopener">Post on LinkedIn</a></div><div class="ph"><figure><img src="fixathon-team.webp" width="1200" height="675" loading="lazy" alt="The team with Atech&rsquo;s modular hardware"><figcaption>With Atech&rsquo;s modular hardware at Norrsken House</figcaption></figure></div></div><div class="s"><b><strong>Physical AI challenge</strong></b>Stockholm, December 2026</div></div><div class="r"><div><div class="hh"><img class="lo" src="logo-riksarkivet.webp" width="52" height="52" alt="Riksarkivet" loading="lazy"><h3>OCR for historical newspapers</h3></div><p>Master's thesis. A <strong>multimodal LLM pipeline</strong> with layout detection, <strong>LLM fine-tuning</strong> and a pointer head that restores the reading order of old Swedish newspapers.</p><div class="l"><a href="https://github.com/Karl-7/VLM-based-newspaper-layout-scanner" target="_blank" rel="noopener">Code on GitHub</a></div></div><div class="s"><b><strong>+30% token accuracy</strong><br><strong>+50% sequence accuracy</strong></b>Swedish National Archives, 2026</div></div><div class="r"><div><div class="hh"><img class="lo" src="logo-meta.svg" width="52" height="52" alt="Meta" loading="lazy"><h3>BeMyChef, a chef in your glasses</h3></div><p>A hands-free cooking assistant for <strong>Meta Ray-Ban Display</strong>. It shows one step at a time, <strong>looks at your pan</strong> through the camera before it answers, and turns TikTok cooking videos into structured recipes.</p><div class="l"><a href="https://github.com/Karl-7/junction2026_Chef_Agent_for_Meta_Glasses--BeMyChef" target="_blank" rel="noopener">Code on GitHub</a></div><div class="ph"><figure><img src="glasses-view.webp" width="891" height="501" loading="lazy" alt="A dumpling recipe shown in the glasses&rsquo; display"><figcaption>The recipe as seen through the glasses</figcaption></figure><figure><img src="junction-group.webp" width="1024" height="576" loading="lazy" alt="Group photo on stage at Junction"><figcaption>At Junction 2026 in Finland</figcaption></figure></div></div><div class="s"><b>Junction hackathon</b>Finland, 2026</div></div><div class="r"><div><div class="hh"><img class="lo" src="logo-ieee.svg" width="52" height="52" alt="IEEE" loading="lazy"><h3>Egyptian hieroglyph recognition</h3></div><p>Led the team behind a paper on recognizing hieroglyphs with <strong>deep learning</strong> and ensembled ResNets.</p><div class="l"><a href="https://doi.org/10.1109/EIECS59936.2023.10435471" target="_blank" rel="noopener">Read the paper</a><a href="https://github.com/Karl-7/Egyptian-Hieroglyphs-recognition-using-voting" target="_blank" rel="noopener">Code on GitHub</a></div></div><div class="s"><b><strong>IEEE publication</strong></b>2023</div></div><div id="rest" hidden></div><button class="t" id="all" aria-expanded="false" aria-controls="rest">See all 12 projects</button></section>
+<section class="two"><div><h2>Experience</h2><div class="r lg"><img class="lo" src="logo-extrata.webp" width="52" height="52" alt="" loading="lazy"><div><h3>Extrata, AI engineer</h3><p><strong>Agentic workflow design</strong> and <strong>quality evaluation</strong> at a KTH Innovation startup, <strong>raising accuracy by 11%</strong> with a lower time cost. October 2026 to present.</p></div></div><div class="r lg"><img class="lo" src="logo-riksarkivet.webp" width="52" height="52" alt="" loading="lazy"><div><h3>Swedish National Archives, research assistant</h3><p><strong>Multimodal LLM pipeline</strong> and <strong>fine-tuning</strong> for large-scale document analysis, AI Lab. February to September 2026.</p></div></div><div class="r lg"><img class="lo" src="logo-ericsson.svg" width="52" height="52" alt="" loading="lazy"><div><h3>Ericsson, AI intern in R&amp;D</h3><p><strong>Reinforcement learning</strong> for vehicle data offloading in <strong>real-time edge computing</strong>. June to September 2025.</p></div></div></div><div><h2>Education</h2><div class="r lg"><img class="lo" src="logo-kth.webp" width="52" height="52" alt="" loading="lazy"><div><h3>KTH Royal Institute of Technology</h3><p><strong>Double-degree master</strong> in ICT Innovation, Autonomous Systems and Intelligent Robots. Stockholm, 2024 to 2026.</p><div class="ph g"><figure><img src="graduation.webp" width="700" height="700" loading="lazy" alt="Karl biting his graduation medal"><figcaption>KTH graduation, December 2026</figcaption></figure></div><p hidden></p></div></div><div class="r lg"><img class="lo" src="logo-eurecom.webp" width="52" height="52" alt="" loading="lazy"><div><h3>EURECOM</h3><p>Second degree of the <strong>double master</strong>: Sensing, Communication and Big Data. France.</p></div></div><div class="r lg"><img class="lo" src="logo-ustb.webp" width="52" height="52" alt="" loading="lazy"><div><h3>University of Science and Technology Beijing</h3><p>BEng in <strong>Artificial Intelligence</strong>. 2020 to 2024.</p></div></div><div class="r lg"><img class="lo" src="logo-dmu.webp" width="52" height="52" alt="" loading="lazy"><div><h3>De Montfort University</h3><p>Exchange year during the bachelor&rsquo;s degree. 2022 to 2023.</p></div></div></div></section>
+<section><h2>Skills</h2><div class="sk"><h3>Multimodal AI</h3><p><strong>VLMs</strong>, <strong>LLMs</strong>, Multimodal data processing, OCR, <strong>Model fine-tuning</strong></p></div><div class="sk"><h3>Agentic AI</h3><p><strong>Agentic workflow design</strong>, <strong>Agent evaluation</strong>, Information retrieval, Agent tools and skills</p></div><div class="sk"><h3>Machine learning</h3><p><strong>PyTorch</strong>, <strong>Deep learning</strong>, <strong>Computer vision</strong>, Object detection, <strong>Reinforcement learning</strong></p></div><div class="sk"><h3>Programming and tools</h3><p><strong>Python</strong>, <strong>C++</strong>, C, Linux, Git, Docker, CI/CD</p></div><div class="sk"><h3>Robotics</h3><p>Control algorithms, Embedded systems, <strong>ROS2</strong>, Robot communication, Network transmission</p></div><div class="sk"><h3>Languages</h3><p>English, fluent; Swedish B1; German B1; French A2; Chinese, native</p></div></section></div></main>
+<svg id="wires" aria-hidden="true"><g><path/><path/></g><g><path/><path/></g><g><path/><path/></g><g><path/><path/></g></svg>
+<button id="back">Back to home</button>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="name"><h1>Karl Jingkun Hou</h1><p>AI/ML engineer, Stockholm</p></header>
+<canvas id="gl" role="img" aria-label="Animated figure in a long coat and visor, left hand over a small star with four rings, a black hole behind him"></canvas>
+<nav id="layers" aria-label="Sections"></nav>
+
+<style>
+#panel{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:fixed;z-index:5;top:0;right:0;bottom:0;width:min(520px,46vw);background:#1c160fd9;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;padding-top:76px}
+.open #panel{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#tabs{display:flex;overflow-x:auto;gap:20px;padding:0 24px;border-bottom:1px solid var(--line);flex:none;scrollbar-width:none}
+#tabs button{flex:none;min-height:44px;color:var(--soft);font-weight:500;border-bottom:3px solid transparent}
+#tabs button[aria-current=true]{color:var(--ink);border-color:var(--green)}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 8px;flex:none}
+.phead h2{white-space:nowrap;overflow:hidden;font-size:38px;line-height:1.05;font-weight:700;font-stretch:85%}
+#close{width:44px;height:44px;flex:none;position:relative}
+#close::before,#close::after{content:"";position:absolute;left:11px;right:11px;top:21px;height:2px;background:var(--ink);transform:rotate(45deg)}#close::after{transform:rotate(-45deg)}#close:hover::before,#close:hover::after{background:var(--green)}
+#body{overflow-y:auto;overscroll-behavior:contain;padding:0 24px 32px;flex:1}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}summary.lg{display:grid;grid-template-columns:52px 1fr;gap:0 16px;align-items:center}#home .at{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}#home .at span{flex:1 0 100%;font-size:16px;color:var(--soft)}#home .at img{width:48px;height:48px;object-fit:contain}@media(max-width:760px){#home .at{grid-column:1/-1;margin-top:26px;justify-content:space-between;gap:12px 0}#home .at img{width:38px;height:38px}}.hh{display:flex;gap:16px;align-items:center;margin-bottom:8px}.hd{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}.hd .lo{margin-top:4px}.hd p{color:var(--soft);margin:2px 0 0}@media(max-width:760px){.lo{width:44px;height:44px}#home .two .r.lg{grid-template-columns:44px 1fr;gap:0 14px}summary.lg{grid-template-columns:44px 1fr;gap:0 14px}}summary.lg{align-items:start}
+summary::after{content:"";position:absolute;right:6px;top:26px;width:10px;height:10px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+summary h3{font-size:20px;line-height:1.25;font-weight:600}summary:hover h3{color:var(--green)}
+summary span{color:var(--soft);font-size:15px}
+.in{padding:0 0 20px;max-width:60ch}.in p+p,.in p+ul{margin-top:10px}.in ul{padding-left:18px}.in li{margin:4px 0}.in li::marker{color:var(--green)}
+.big{display:flex;gap:28px;margin-top:14px;flex-wrap:wrap}.big div{font-size:14px;line-height:1.3;color:var(--soft);max-width:19ch}.big b{display:block;font-size:40px;line-height:1.05;color:var(--green);font-weight:700;font-stretch:80%}
+#body h4{margin:28px 0 2px;font-size:26px;line-height:1.1;font-stretch:85%}.row b{font-size:18px;font-weight:600}.in .act{margin-top:16px}.in .act:not(.go){background:#32281c}.in .act:not(.go):hover{background:#6d4919}#ptitle{outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#2c2318;padding:5px 11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;font-size:14px;color:var(--soft)}.row a{font-size:18px;font-weight:600;overflow-wrap:anywhere}.row a:hover{color:var(--green)}
+.row .act{flex:none}.row .act:not(.go){background:#32281c}
+@media (max-width:760px) and (max-aspect-ratio:5/4),(max-aspect-ratio:9/10){
+ #panel{top:auto;left:0;bottom:0;width:auto;height:62%;background:#1c160fd9;padding-top:4px;transform:translateY(120%)}
+ .phead{padding:12px 16px 2px}.phead h2{font-size:30px}#tabs{padding:0 16px}#body{padding:0 16px 24px}
+}
+</style>
+<section id="panel" aria-labelledby="ptitle"><div id="tabs"></div>
+<div class="phead"><h2 id="ptitle" tabindex="-1"></h2><button id="close" aria-label="Close section"></button></div><div id="body"></div></section>
+
+<style>
+#cv{border:0;padding:0;margin:auto;width:min(860px,100vw);max-width:none;max-height:100%;height:100%;background:#fff;color:#221b13}
+#cv::backdrop{background:#060503d9}
+.bar{position:sticky;top:0;background:#0c0a06;color:var(--ink);display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:600}
+.bar div{display:flex;gap:8px}
+#sheet{padding:clamp(20px,5vw,52px)}#sheet h2{font-size:38px;line-height:1.05}#sheet .c{margin:8px 0 0;color:#7a6141}
+#sheet h3{font-size:20px;margin:26px 0 4px;padding-bottom:4px;border-bottom:2px solid #221b13}
+#sheet .e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;margin-top:12px}#sheet .e time{color:#7a6141;font-size:15px}#sheet .e p{grid-column:1/-1}
+#sheet .s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;margin-top:8px}
+@media(max-width:600px){#sheet .s,#sheet .e{grid-template-columns:minmax(0,1fr)}#sheet .s span{margin-bottom:8px}}
+#msg{position:fixed;z-index:9;left:50%;bottom:28px;transform:translateX(-50%);background:var(--green);color:#100d08;font-weight:600;padding:8px 16px;opacity:0;transition:opacity .2s;pointer-events:none}#msg.on{opacity:1}
+</style>
+<dialog id="card" aria-labelledby="ct"><div class="ch"><span id="cs"></span><button id="cx" aria-label="Close"></button></div><div id="cb"></div><div class="cf"><button id="cp">Previous</button><span id="cn"></span><button id="cq">Next</button></div></dialog>
+<dialog id="cv" aria-label="CV"><div class="bar"><span>CV</span><div><button class="act go" id="dl" hidden>Download PDF</button><button class="act" id="cvx">Close</button></div></div><article id="sheet"></article></dialog>
+<div id="msg" role="status"></div>
+<script src="holo.js"></script>
+<script src="content.js"></script>
+<script src="ui.js"></script>
+</body></html>

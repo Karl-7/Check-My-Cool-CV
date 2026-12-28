@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 3.5 73 73" role="img"><title>TOGETHER Science</title><defs><clipPath id="t"><circle cx="43.5" cy="26.3" r="22"/></clipPath><clipPath id="l"><circle cx="30" cy="48.5" r="22"/></clipPath></defs>
+<circle cx="30" cy="48.5" r="22" fill="#3c5bda"/><circle cx="57.5" cy="48.5" r="22" fill="#f17c2f"/><circle cx="43.5" cy="26.3" r="22" fill="#8462ea"/>
+<circle cx="57.5" cy="48.5" r="22" fill="#d3622e" clip-path="url(#l)"/><circle cx="30" cy="48.5" r="22" fill="#654be5" clip-path="url(#t)"/><circle cx="57.5" cy="48.5" r="22" fill="#844fcc" clip-path="url(#t)"/>
+<circle cx="43.5" cy="47.9" r="8.6" fill="#fff"/></svg>
