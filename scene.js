@@ -272,7 +272,7 @@ const btns=[...document.querySelectorAll('#layers .q')];let paint,W,H,port,P,mod
 function lay(){W=innerWidth;H=innerHeight;port=MOBILE.matches;ren.setPixelRatio(QL.pr());ren.setSize(W,H,false);
  btns.forEach((b,i)=>{const r=b.querySelector('.pl').getBoundingClientRect();box4[i]=r;turn(i,HS.a[i]+drag(i,0),b.clientWidth)});
  // the figure and the database fill a band: the top half on a phone, the middle of a wide screen
- const y0=port?H*.135:H*.115,y1=port?btns[0].getBoundingClientRect().top-20:H*.76,fit1=(a,b)=>{const vh=max((port?.80:.84)*H/max(80,b-a),port?.56/(W/H):0);return[vh,H/2-(a+b)/2-.07*H/vh]};
+ const y0=port?H*.105:H*.115,y1=port?btns[0].getBoundingClientRect().top-10:H*.76,fit1=(a,b)=>{const vh=max((port?.80:.84)*H/max(80,b-a),port?.56/(W/H):0);return[vh,H/2-(a+b)/2-.07*H/vh]};
  U.uSq.value=port?.80:1;const[v1,o1]=fit1(y0,y1),[v2,o2]=port?fit1(56,H*.38-14):[v1*1.04,o1*.96];P={vh:v1,oy:o1,k2:v2/v1-1,oy2:o2,s:port?.64:.68};
  {const w=P.vh*W/H;EU.uR.value=port?min(.30,w*.24):.31;EC.position.set(-.02,.315,-.55)}
  P.dx=port?.035:0;P.c=V(0,-.160,0);cam.aspect=W/H;cam.updateProjectionMatrix();coreG.scale.setScalar(P.s);
