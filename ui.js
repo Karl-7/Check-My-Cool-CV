@@ -79,10 +79,13 @@ $('#cv').addEventListener('click',e=>{if(e.target===$('#cv'))$('#cv').close()});
 window.makePdf=async()=>{ if(!window.jspdf)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';s.onload=r;s.onerror=j;document.head.append(s)});
   const d=new jspdf.jsPDF({unit:'pt',format:'a4'}),L=44,W=507;let y=46;
   const put=(t,s,b,c,x=L,w=W)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(s);d.setTextColor(c);const l=d.splitTextToSize(t,w);if(y+l.length*s*1.25>815){d.addPage();y=48}d.text(l,x,y);y+=l.length*s*1.25};
+  // body text in which <strong> parts are set in bold
+  const rich=(t,s,c)=>{if(!t.includes('<strong>'))return put(t,s,0,c);d.setFontSize(s);d.setTextColor(c);let x=L;
+    t.split(/<\/?strong>/).forEach((q,i)=>{d.setFont('helvetica',i%2?'bold':'normal');for(const w of q.match(/\s+|\S+/g)||[]){const n=d.getTextWidth(w);if(w.trim()&&x+n>L+W){x=L;y+=s*1.25}if(w.trim())d.text(w,x,y);if(w.trim()||x>L)x+=n}});y+=s*1.25};
   put(C.name,24,1,'#0a2238');put(C.head,11,1,'#1d6fa5');put(C.contact,9,0,'#3f617c');
   for(const p of C.parts){y+=4;if(y>770){d.addPage();y=48}put(p.h,12.5,1,'#0a2238');d.setDrawColor('#1d6fa5');d.line(L,y-9,L+W,y-9);y+=4;
     if(p.p)put(p.p,9,0,'#1b2f40');
-    for(const x of p.e||[]){if(y>790){d.addPage();y=48}d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor('#3f617c');d.text(x[1],L+W,y,{align:'right'});put(x[0],10.2,1,'#0a2238',L,410);put(x[2],9,0,'#1b2f40');y+=1.5}
+    for(const x of p.e||[]){if(y>790){d.addPage();y=48}d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor('#3f617c');d.text(x[1],L+W,y,{align:'right'});put(x[0],10.2,1,'#0a2238',L,410);rich(x[2],9,'#1b2f40');y+=1.5}
     for(const x of p.s||[]){const y0=y;put(x[0],9,1,'#0a2238',L,140);const y1=y;y=y0;put(x[1],9,0,'#1b2f40',L+145,W-145);y=Math.max(y,y1)}}
   return d.output('blob')};
 // on a normal web host the CV downloads as an ordinary file
